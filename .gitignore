@@ -1,0 +1,17 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# SQLite database
+data/*.sqlite
+
+# Test reports
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/coverage/

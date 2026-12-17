@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Профиль</title>
+</head>
+<body>
+  <h1>Профиль</h1>
+
+  <nav>
+    <a href="/">Главная</a> |
+    <a href="/gifts">К подаркам</a> |
+    <a href="/orders">Мои заказы</a> |
+    <a href="#" id="logout">Выйти</a>
+  </nav>
+
+  <p>Имя: <span id="name"><%= user.name %></span></p>
+  <p>Email: <span id="email"><%= user.email %></span></p>
+  <p>Баллы: <span id="points"><%= user.points %></span></p>
+
+  <script>
+    document.getElementById('logout').addEventListener('click', async (event) => {
+      event.preventDefault();
+
+      try {
+        const response = await fetch('/api/auth/logout', {
+          method: 'POST',
+        });
+
+        if (response.ok) {
+          window.location.href = '/';
+        }
+      } catch (error) {
+        console.error('Ошибка выхода:', error);
+      }
+    });
+  </script>
+</body>
+</html>

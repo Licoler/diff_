@@ -1,0 +1,57 @@
+
+const { verifyToken } = require('../services/authService');
+
+function getToken(req) {
+  return req.cookies?.token || req.headers.authorization?.split(' ')[1];
+}
+
+function requireAuth(req, res, next) {
+  const token = getToken(req);
+
+  if (!token) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  const payload = verifyToken(token);
+
+  if (!payload) {
+    return res.status(401).json({ error: 'Invalid token' });
+  }
+
+  req.userId = payload.id;
+  next();
+}
+
+function requirePageAuth(req, res, next) {
+  const token = getToken(req);
+
+  if (!token) {
+    return res.redirect('/login');
+  }
+
+  const payload = verifyToken(token);
+
+  if (!payload) {
+    return res.redirect('/login');
+  }
+
+  req.userId = payload.id;
+  next();
+}
+
+function optionalAuth(req, res, next) {
+  const token = req.cookies?.token;
+
+  if (token) {
+    const payload = verifyToken(token);
+    if (payload) req.userId = payload.id;
+  }
+
+  next();
+}
+
+module.exports = {
+  requireAuth,
+  requirePageAuth,
+  optionalAuth,
+};
